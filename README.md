@@ -12,6 +12,17 @@ This happens because the SuperDrive is designed to start in a suspended, low-pow
 
 ---
 
+## Device Compatibility & Versions
+
+### Supported Devices
+* **Official External Apple USB SuperDrive (Model A1379)**: This is the specific device that requires this workaround. It has USB Vendor ID `05ac` and Product ID `1500`. It was sold as a standalone retail accessory (e.g., part numbers `MD564LL/A` or `MC684ZM/A`) for MacBook Air, Mac mini, and other Macs without built-in optical drives.
+
+### Devices That Do NOT Need This Fix:
+* **Internal Apple SuperDrives in USB Enclosures**: If you salvaged an internal slot-loading SuperDrive (usually manufactured by Panasonic, Pioneer, or Sony) from an older MacBook/iMac and placed it in a generic third-party USB enclosure, it will initialize and accept discs plug-and-play without any command.
+* **Standard USB Optical Drives**: External drives from other manufacturers (LG, ASUS, Pioneer, etc.) do not implement Apple's proprietary power-lock firmware and will work out of the box.
+
+---
+
 ## The Solution
 
 To wake the drive up, we send the raw magic command directly to the device using `sg_raw`.
@@ -86,4 +97,4 @@ To prevent having to run the manual command every time you plug the drive in, yo
 * **`ATTRS{idVendor}=="05ac"`**: Filters for the Apple vendor ID (`05ac`).
 * **`DRIVERS=="usb"`**: Verifies the device is connected via USB.
 * **`RUN+="/usr/bin/..."`**: Runs the command as root when all the above match.
-* **`%r/sr%n`**: A dynamic placeholder that resolves to the correct path (e.g. `/dev/sr1` or `/dev/sr0`).
+* **`%r/sr%n`**: A dynamic placeholder that resolves to the correct path (e.g., `/dev/sr1` or `/dev/sr0`).
