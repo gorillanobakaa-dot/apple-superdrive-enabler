@@ -1,5 +1,16 @@
 # Apple USB SuperDrive Linux Enabler
 
+<!-- WHO-THIS-IS-FOR: managed block, do not edit by hand -->
+
+**Make the Apple USB SuperDrive work on a machine Apple did not sell you.**
+
+Built for the people every other tool prices out: kids with no credit
+card, 15-year-old laptops, data sold by the megabyte. Free forever, by
+design, not as a trial.
+Why, with the numbers: [PHILOSOPHY.md](https://github.com/gorillanobakaa-dot/Gorilla.Opencode/blob/main/PHILOSOPHY.md)
+
+<!-- /WHO-THIS-IS-FOR -->
+
 A guide and automation helper to enable the Apple USB SuperDrive (Model A1379) on non-Apple Linux machines.
 
 ---
